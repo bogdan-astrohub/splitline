@@ -44,9 +44,15 @@ select,dialog select{appearance:none;min-height:40px;height:40px;padding:0 31px 
 @media(min-width:1050px){#navCards{flex:1 1 auto}}@media(max-width:750px){#navCards button{font-size:13px}}
 #liner{font-size:14px;color:#c0c6c7;margin:12px 0 16px}#liner b{color:var(--green)}#navCards{gap:14px}#navCards button{font-size:13px}#navCards [data-group="B-sides"]{color:#ffc49c}#navCards [data-group="B-sides"].active{border-color:#ffc49c}
 @media(min-width:1051px) and (max-width:1230px){#navCards{flex:1 1 100%}}
+#demo-banner{margin-top:20px;border-color:#53683b}#demo-banner p{margin-top:4px}#empty-journal{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px}
 </style></head><body>
 <header><nav><div class="brand"><svg viewBox="0 0 42 32" fill="#c0f675"><path d="M0 29 14 4h8L8 29zm12 0L26 4h8L20 29zm12 0 10-17h8L32 29z"></path></svg>Splitline</div><div class="row"><span id="state">Local data</span><button id="saveCopy">Save updated app</button><button class="primary" id="open">↑ &nbsp;Import</button></div></nav></header>
 <main>
+<section id="demo-banner" class="box" hidden>
+ <div class="between stack"><div><h2>Exploring the demo</h2><p>All activity and health records shown here are fictional examples.</p></div>
+ <button id="start-own" class="primary" type="button">Start my own journal</button></div>
+</section>
+<p id="empty-journal" hidden>Your journal is empty. Use Import to add activities, or scroll to Health & recovery to add health records.</p>
 <div class="between intro"><div><h1 id="storyLabel">Year in review</h1><p id="storyNote"></p></div><div class="filters"><select id="sport" aria-label="Sport"></select><select id="year" aria-label="Period"></select></div></div>
 <p id="importNote" hidden=""></p><p id="gap" hidden=""></p>
 <div class="between toolbar"><div id="navCards"></div><button id="zipAll">Download cards ↓</button><a href="#kpis">Statistics ↓</a></div>

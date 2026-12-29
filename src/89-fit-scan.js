@@ -91,6 +91,7 @@ function hasFitSession(bytes){
  };
  commit.onclick=()=>{
   const add=visible().filter(r=>selected.has(idOf(r)));if(!add.length||busy)return;
+  if(!requireOwnJournal())return;
   const period=$('year').value;
   try{
    const before=data.length;lastReport=add.length+' new sessions added from folder scan.';skipped=0;

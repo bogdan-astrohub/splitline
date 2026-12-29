@@ -20,7 +20,11 @@
   }
   status.textContent=records.length+' daily records. Use Save updated app to retain imports.'
  }
+ document.addEventListener('splitline-clear-demo-health',()=>{
+  records=[];show();
+ });
  panel.querySelector('#huawei-import').onclick=async()=>{
+  if(!requireOwnJournal())return;
   try{
    status.textContent='Reading Huawei samples…';
    const {out,issues}=await readHuaweiHealth(panel.querySelector('#huawei-file').files);
@@ -32,6 +36,7 @@
   }catch(e){status.textContent=e.message}
  };
  panel.querySelector('#wellness-import').onclick=async()=>{
+  if(!requireOwnJournal())return;
   try{
    status.textContent='Reading Garmin files…';
    const {out,issues}=await readWellnessFiles(panel.querySelector('#wellness-file').files);
@@ -43,6 +48,7 @@
   }catch(e){status.textContent=e.message}
  };
  panel.querySelector('#health-import').onclick=async()=>{
+  if(!requireOwnJournal())return;
   try{
    const file=panel.querySelector('#health-file').files[0];if(!file)throw Error('Choose a CSV file first.');
    const lines=(await file.text()).replace(/^\uFEFF/,'').trim().split(/\r?\n/),headers=lines.shift().split(',').map(s=>s.trim());

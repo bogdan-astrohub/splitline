@@ -83,6 +83,7 @@ function match(g,s){
 }
 const unit={h:'h',km:'km',up:'m',n:'sessions'},months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 function render(rebuild=true){
+ if(!data.length){renderEmptyJournal();return}
  page=0;
  let yr=$('year').value,all=yr==='all',s=$('sport').value;
  current=data.filter(a=>(all||a.d.getFullYear()==yr)&&(!s||a.type===s));

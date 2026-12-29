@@ -9,7 +9,13 @@ function applyData(rows,period){
   if(!old)unique.set(k,r);
   else if((!old.gps&&r.gps)||(!old.h&&r.h))unique.set(k,{...old,...r})
  }
- if(!unique.size)throw Error('No dated workouts found.');
+ if(!unique.size){
+  original=[];matches=[];data=[];current=[];deckAll=[];cards=[];
+  $('sport').innerHTML='<option value="">All sports</option>';
+  $('year').innerHTML='<option value="all">All years</option>';
+  $('review').replaceChildren();$('pairs').classList.add('hide');
+  section='All';renderEmptyJournal();return
+ }
  original=[...unique.values()];
  const from=s=>original.filter(r=>r.source===s),g=from('Garmin'),h=from('Huawei'),s=from('Strava'),gh=match(g,h),hidden=new Set(gh.map(m=>m.b));
  matches=gh.concat(match(g.concat(h.filter(r=>!hidden.has(r))),s));
@@ -22,7 +28,7 @@ function applyData(rows,period){
  const years=[...new Set(original.map(a=>a.d.getFullYear()))].sort((a,b)=>b-a);
  $('year').innerHTML=years.map(v=>'<option>'+v+'</option>').join('')+'<option value="all">All years</option>';
  $('year').value=period==='all'||years.includes(+period)?period:String(years[0]);
- $('sport').value='';section='All';render()
+ $('sport').value='';section='All';render();showJournalMode()
 }
 function combine(){
  const removed=new Set(matches.filter(m=>!m.keep).map(m=>m.b)),extra=new Map();
@@ -41,14 +47,42 @@ function combine(){
 }
 const sourceCode=document.documentElement.outerHTML;
 const initial=JSON.parse($('workouts').textContent);
+let demoMode=initial.demo===true||(initial.demo==null&&initial.rows.length>0&&initial.rows.every(r=>r.source==='Demo'));
+function showJournalMode(){
+ $('demo-banner').hidden=!demoMode;
+ $('empty-journal').hidden=demoMode||original.length>0;
+}
+function renderEmptyJournal(){
+ $('storyLabel').textContent='Your journal';$('storyNote').textContent='No activities yet.';
+ for(const id of ['deck','navCards','plot','ring','legend','map','rows','areas','kpis'])$(id).replaceChildren();
+ $('zipAll').disabled=true;$('gap').hidden=true;$('byPlace').hidden=true;
+ $('stats').textContent='0 activities';$('state').textContent='Local data';
+ $('range').textContent='No activities';$('prev').disabled=$('next').disabled=true;
+ $('subtitle').textContent='No workouts yet.';$('peak').textContent='No recorded activities.';
+ $('calSub').textContent='No activities yet.';$('brief').value='';
+ showJournalMode();
+}
+function startOwnJournal(){
+ if(!demoMode)return true;
+ if(!window.confirm('Start your own journal? This removes the fictional demo activities and health records from this tab.'))return false;
+ demoMode=false;keep.clear();skipped=0;lastReport='';
+ applyData([], 'all');
+ document.dispatchEvent(new CustomEvent('splitline-clear-demo-health'));
+ showJournalMode();
+ return true
+}
+$('start-own').onclick=startOwnJournal;
+function requireOwnJournal(){return !demoMode||startOwnJournal()}
+
 function initialise(){
- keep=new Set(initial.keep);skipped=0;lastReport='';
+ keep=new Set(initial.keep||[]);skipped=0;lastReport='';
  applyData(initial.rows.map(r=>({...r,d:new Date(r.d)})),initial.year);
+ showJournalMode();
  if(initial.sport&&data.some(r=>r.type===initial.sport)){$('sport').value=initial.sport;render()}
  if(initial.section&&deckAll.some(o=>o.group===initial.section)){section=initial.section;showDeck()}
 }
 function saveHTML(){
- const content=JSON.stringify({rows:original.map(r=>({...r,d:deviceStr(r.d)})),keep:[...keep],section,year:$('year').value,sport:$('sport').value}).replaceAll('<','\\u003c');
+ const content=JSON.stringify({demo:demoMode,rows:original.map(r=>({...r,d:deviceStr(r.d)})),keep:[...keep],section,year:$('year').value,sport:$('sport').value}).replaceAll('<','\\u003c');
  return '<!DOCTYPE html>\n'+sourceCode.replace(/(<script id="workouts" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+content+b)
 }
 function downloadFile(blob,file){
@@ -85,6 +119,7 @@ async function ingest(files){
 $('apply').onclick=async()=>{
  const files=[...$('uploads').files,...$('folder').files].filter(f=>/\.(fit|csv|json|gpx|zip)$/i.test(f.name));
  if(!files.length){$('error').textContent='Select activity files first.';return}
+ if(!requireOwnJournal())return;
  $('error').textContent='';$('apply').disabled=true;$('message').textContent='Reading files locally…';
  try{
   const {pending,gpx,failures}=await ingest(files),replace=$('mode').value==='replace';
