@@ -1,0 +1,27 @@
+# Personal exports and local builds
+private/
+data/
+exports/
+dist/
+node_modules/
+*.fit
+*.FIT
+*.gpx
+*.GPX
+*.zip
+*.csv
+*.json
+*.html
+*.htm
+*.tcx
+*.tcx.gz
+*.log
+.env*
+.DS_Store
+# Files intentionally included in the repository
+!/package.json
+!/package-lock.json
+!/examples/*.json
+!/examples/health-template.csv
+!/src/template.html
+!/Splitline-Demo.html

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const code=fs.readdirSync(path.join(root,'src')).filter(n=>n.endsWith('.js')).sort().map(n=>read('src/'+n)).join('\n');
+const args=process.argv.slice(2);
+const input=args[0]==='--data' ? fs.readFileSync(path.resolve(args[1]),'utf8') : read('examples/demo.json');
+const data=JSON.stringify(JSON.parse(input)).replaceAll('<','\\u003c');
+const healthIndex=args.indexOf('--health');
+const health=healthIndex>=0?fs.readFileSync(path.resolve(args[healthIndex+1]),'utf8'):args[0]==='--data'?'[]':read('examples/health-demo.json');
+const healthJson=JSON.stringify(JSON.parse(health)).replaceAll('<','\\u003c');
+const notice=read('LICENSE').replaceAll('--','—');
+const html=read('src/template.html').replace('<!DOCTYPE html>',()=>`<!DOCTYPE html>\n<!--\n${notice}\n-->`).replace('<script id="health-data" type="application/json">[]</script>',()=>'<script id="health-data" type="application/json">'+healthJson+'</script>').replace('__WORKOUTS__',()=>data).replace('<!-- APP_CODE -->',()=>code);
+fs.mkdirSync(path.join(root,'dist'),{recursive:true});
+fs.writeFileSync(path.join(root,'dist/index.html'),html);
+console.log('Built dist/index.html');

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';img-src blob: data:; style-src 'unsafe-inline';connect-src 'none';base-uri 'none'; form-action 'none'">
+<title>Splitline · B-sides</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0e1114;--panel:#181c20;--line:#30353a;--sub:#abb3ba;--light:#f5f7f9;--green:#c0f675}
+body{margin:0;background:var(--bg);color:var(--light);font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1220px;margin:auto;padding:0 32px}header{border-bottom:1px solid var(--line)}nav,.row,.between,.brand,.filters,.inline{display:flex;align-items:center;gap:12px}nav,.between{justify-content:space-between}nav{height:76px}.brand{font-weight:770;font-size:23px;letter-spacing:-1px;gap:9px}.brand svg{width:37px}.filters{gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;background:#202529;border:1px solid #363d43;border-radius:8px;padding:9px 13px}select,button,input[type=file]{cursor:pointer}button{font-weight:580}button:hover,select:hover{border-color:var(--green)}button.primary{background:var(--green);color:#152111;border:0;padding:11px 17px}button.primary:hover{background:#daffa6}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid white;outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.8vw,40px);line-height:1.2;font-weight:650;letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.52px;font-weight:620}.intro{margin:34px 0 23px}.intro p{margin-top:7px}.sub,p,small{color:var(--sub)}small{font-size:12px}#state{color:var(--green);font-size:12px;font-weight:550;display:flex;align-items:center;gap:7px}#state:before,.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;content:""}.dot{margin-right:8px}
+.box,dialog{background:var(--panel);border:1px solid #2b3035;border-radius:16px;padding:23px;min-width:0}#kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}.kpi{padding:0 24px;min-width:0}.kpi+.kpi{border-left:1px solid var(--line)}.big{font-size:clamp(26px,3.3vw,39px);line-height:1.2;letter-spacing:-1.6px;font-weight:620;margin:6px 0}.unit{font-size:.53em;letter-spacing:0;font-weight:500;color:#d0d6db}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(292px,1fr);gap:16px;margin:16px 0}.tabs{display:flex;gap:2px;background:#0f1215;padding:4px;border-radius:9px}.tabs button{background:transparent;color:var(--sub);padding:6px 10px;font-size:12px;border:0;border-radius:6px}.tabs .on{background:#343a3e;color:white}.tabs button:hover{color:white}
+#plot{height:235px;position:relative;margin:30px 0 0 42px}.guide{position:absolute;width:100%;border-top:1px dashed #353b40}.guide span{position:absolute;right:calc(100% + 9px);transform:translateY(-55%);color:var(--sub);font-size:11px}.bars{position:absolute;inset:0;display:flex;gap:1%}.bar{position:relative;display:flex;flex-direction:column-reverse;align-items:center;flex:1;min-width:0;border-radius:6px}.bar:hover,.bar:focus{background:#ffffff0b}.bar i{display:block;width:70%;max-width:66px}.bar i:last-child{border-radius:5px 5px 0 0}.bar em{position:absolute;top:calc(100% + 9px);font-size:11px;color:var(--sub);font-style:normal}.caption{margin-top:48px;color:var(--sub);font-size:13px}.caption b{color:var(--light);font-weight:520}
+.ring{display:grid;place-items:center;position:relative;margin:16px auto;width:164px;height:164px}.ring svg,.ring div{grid-area:1/1}.ring div{text-align:center}.ring b{display:block;font-size:28px;letter-spacing:-1px;line-height:1.2}.legend{display:grid;grid-template-columns:minmax(0,1fr) auto auto;overflow-wrap:anywhere;gap:7px 12px;font-size:13px}.legend>span:nth-child(3n){color:var(--sub);text-align:right}.legend>span:nth-child(3n+2){text-align:right}
+.scroller{overflow:auto}#map{display:grid;grid-auto-flow:column;grid-template-rows:20px repeat(7,1fr);grid-template-columns:32px;grid-auto-columns:1fr;gap:4px;min-width:743px;margin:18px 0 4px}#map span{color:var(--sub);font-size:11px;line-height:14px}#map i,.key i{background:#2b3136;border-radius:3px;display:block;aspect-ratio:1}.key i{width:12px}.key{gap:4px;font-size:12px;color:var(--sub)}.key i:first-of-type{margin-left:5px}.key i:last-of-type{margin-right:5px}#map i:hover{outline:1px solid white}
+#tooltip{position:fixed;pointer-events:none;white-space:pre-line;background:#050707;color:white;padding:11px 14px;border:1px solid #42494f;border-radius:9px;z-index:10;font-size:13px;max-width:260px;box-shadow:0 6px 28px #0005}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;margin:14px 0}td,th{text-align:right;border-bottom:1px solid var(--line);padding:12px 9px}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td:nth-child(2){white-space:normal;min-width:190px;overflow-wrap:anywhere;max-width:400px}th{color:var(--sub);font-weight:500}#log{margin-top:16px}footer{margin:20px 0 40px;color:var(--sub);font-size:13px}button:disabled{opacity:.35;cursor:default}
+dialog{max-width:min(94vw,600px);color:var(--light);max-height:90vh}dialog::backdrop{background:#020506c9}dialog h2{font-size:22px}dialog p{margin:10px 0 14px}dialog label{display:block;margin:10px 0}input[type=file]{display:block;margin-top:8px;width:100%;max-width:100%}dialog select{margin-left:6px;padding:5px}dialog section{border-top:1px solid var(--line);padding:14px 0 0;margin-top:15px}#error{color:#ffb786}summary{cursor:pointer;color:var(--green);margin:14px 0}#review label{padding:10px;background:#111518;border-radius:8px;overflow-wrap:anywhere}input[type=checkbox]{accent-color:var(--green)}#details{font-size:13px}.hide{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}main,nav{padding:0 17px}#mix{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;column-gap:20px}#mix h2{grid-column:1/-1}.kpi{padding:0 14px}.box{padding:17px}}
+@media(max-width:625px){#kpis{grid-template-columns:1fr 1fr;row-gap:23px}.kpi:nth-child(3){border:0}.row{gap:7px}.brand{font-size:19px;gap:4px}.brand svg{width:29px}nav{height:66px;gap:4px}button.primary{padding:10px 11px;font-size:13px}#state{font-size:11px}#state:before{display:none}.intro{margin:23px 0 16px}.box{padding:15px}.stack{align-items:flex-start;flex-direction:column;gap:9px}#plot{height:180px;margin-left:32px}.bar em{font-size:9px}.bars{gap:0}.ring{width:130px;height:130px}.ring svg{width:130px;height:130px}.ring b{font-size:23px}#mix{display:block}.legend{margin:0 10px}.filters select{max-width:47vw}.kpi small{font-size:11px}.caption{margin-top:40px}#map{gap:3px}#log button{padding:8px}.big{font-size:26px}}
+
+#deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:17px 0}
+#deck svg{width:100%;height:auto;display:block;border-radius:13px}
+#deck button{width:100%;margin-top:9px}
+#brief{width:100%;height:170px;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:#e0e7e9}
+#insights{margin-bottom:34px}
+#insights summary{display:inline-block;margin:7px 0}
+#insights summary:hover{text-decoration:underline}
+@media(max-width:750px){#deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:7px}#deck>div{flex:0 0 min(87%,395px);scroll-snap-align:start}}
+
+#gap,#importNote,#message{font-size:13px;margin:6px 0;color:#d4be9e}
+#methods p{margin:8px 0 15px;max-width:920px}#methods summary{margin:20px 0 8px}
+.toolbar{border-bottom:1px solid #2b3136;gap:14px;flex-wrap:wrap}
+#navCards{display:flex;gap:20px;align-items:center;overflow:auto;flex:1}
+#navCards button{white-space:nowrap;color:var(--sub);font-weight:500;line-height:2;padding:9px 0;border:0;border-bottom:2px solid transparent;background:none;border-radius:0}
+#navCards .active{color:var(--green);border-color:var(--green)}#navCards small{color:inherit;margin-left:3px;opacity:.73;font-size:11px}
+a{color:var(--green);text-decoration:none;font-size:13px}#zipAll,#saveCopy{font-weight:500;font-size:13px}
+#deck article{min-width:0}#deck .art{overflow:hidden;border-radius:15px}#deck button{border:0;background:transparent;text-align:right;font-size:13px;font-weight:450;color:#c1c8cc;padding:5px 0;margin-top:3px}#deck button:hover,a:hover{color:var(--green);text-decoration:underline}
+#deck{row-gap:19px}.legend{font-size:12px;gap:6px 9px}.legend span{overflow-wrap:anywhere}#apply{width:100%}#message{font-size:14px;color:var(--green)}#error{overflow-wrap:anywhere}
+@media(max-width:1020px){#navCards{flex:1 0 100%;gap:16px}.toolbar{padding-bottom:10px}#deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){#deck{display:flex;gap:12px}#deck>article{flex:0 0 min(87%,395px);scroll-snap-align:start}#state{display:none}#saveCopy{padding:9px;font-size:11px}.brand{font-size:17px}.brand svg{width:23px}.intro{gap:14px}.toolbar{gap:8px}#navCards{gap:17px}#zipAll{font-size:12px}#navCards button{font-size:13px}}
+@media(max-width:385px){.brand svg{display:none}#saveCopy{max-width:77px;line-height:1.15;padding:6px}}
+select,dialog select{appearance:none;min-height:40px;height:40px;padding:0 31px 0 12px;font:14px Arial,sans-serif;line-height:38px;background-image:linear-gradient(45deg,transparent 50%,#dedede 50%),linear-gradient(135deg,#dedede 50%,transparent 50%);background-size:5px 5px,5px 5px;background-position:calc(100% - 16px) center,calc(100% - 11px) center;background-repeat:no-repeat}#deck .note{color:#d5dcdb;margin:4px 1px 14px;line-height:1.55;font-size:14px}#deck .note:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:100%;margin-right:8px;vertical-align:2px}.more{white-space:normal;min-width:145px;max-width:320px;color:var(--sub);font-size:13px}.more summary{color:var(--green);cursor:pointer}#navCards{gap:15px;flex:1 1 100%;scrollbar-width:thin}#navCards button{font-size:14px}#byPlace summary{color:var(--green);cursor:pointer}#byPlace{margin-top:22px}#byPlace div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin:18px 0}#byPlace span{display:block;color:var(--sub);font-size:13px}#byPlace b{font-weight:550}
+@media(min-width:1050px){#navCards{flex:1 1 auto}}@media(max-width:750px){#navCards button{font-size:13px}}
+#liner{font-size:14px;color:#c0c6c7;margin:12px 0 16px}#liner b{color:var(--green)}#navCards{gap:14px}#navCards button{font-size:13px}#navCards [data-group="B-sides"]{color:#ffc49c}#navCards [data-group="B-sides"].active{border-color:#ffc49c}
+@media(min-width:1051px) and (max-width:1230px){#navCards{flex:1 1 100%}}
+</style></head><body>
+<header><nav><div class="brand"><svg viewBox="0 0 42 32" fill="#c0f675"><path d="M0 29 14 4h8L8 29zm12 0L26 4h8L20 29zm12 0 10-17h8L32 29z"></path></svg>Splitline</div><div class="row"><span id="state">Local data</span><button id="saveCopy">Save updated app</button><button class="primary" id="open">↑ &nbsp;Import</button></div></nav></header>
+<main>
+<div class="between intro"><div><h1 id="storyLabel">Year in review</h1><p id="storyNote"></p></div><div class="filters"><select id="sport" aria-label="Sport"></select><select id="year" aria-label="Period"></select></div></div>
+<p id="importNote" hidden=""></p><p id="gap" hidden=""></p>
+<div class="between toolbar"><div id="navCards"></div><button id="zipAll">Download cards ↓</button><a href="#kpis">Statistics ↓</a></div>
+<div id="liner" hidden>Little stories from your activity log. Choose <b>All</b> for the full review.</div><div id="deck"></div>
+<details id="byPlace"><summary>Explore all starting areas</summary><div id="areas"></div></details><details id="methods"><summary>About the records and maps</summary>
+<p>Choose a year and sport to rebuild the cards. Blank periods mean no records in this selection. The busiest month and comparisons use recorded sessions only, including partial months. A session can include breaks. On the all-years view the calendar below shows the most recent selected year. Start times use the device’s reported offset when available and your browser’s local time otherwise.</p>
+<p>The map uses a local projection and approximate 1 km squares around the busiest region. Repeated visits on the same day count once per square. The exploration card counts squares with sampled points, so it is sensitive to recording gaps and latitude. Place names are estimates from GPS starts, using a local list of town centres and regional areas. Country labels follow the matched area. A place can be a town, a lake or a mountain region. A start close to a border may be ambiguous. Unmatched starts and activities without GPS are excluded. City data adapted from GeoNames (geonames.org, CC BY 4.0, rounded coordinates via geonamescache). Maps omit points near either end (about 300 m) and round the remaining locations. Tiny sketches are independently scaled with the first and last 5% of samples removed. Routes can still be recognisable.</p>
+<p>The notes under selected cards are calculated locally. Changing the selection updates them. Garmin climbing efforts are active splits, including repeats. Climb and Bouldering refer to watch modes. Completion and send flags come from the watch. Rolling run times use recorded distance and elapsed seconds, interpolating starts between samples up to 30 seconds apart. These are estimates, not official records. Power, heart rate and altitude are device readings or estimates. Hike profiles have equal widths per day and show sampled elevations. Ascent is available only on some activities.</p>
+<p>This file contains private workout details and approximate route geometry. Share individual cards only after checking them. The updated HTML saves your records, the current filters and match decisions on your device. It works offline. There is no automatic cloud sync. When you add a newer export, keep your original files as backups.</p></details>
+<details id="insights"><summary>Copy a summary for further AI analysis</summary>
+<p>Check this summary and paste it into ChatGPT for personalised captions. It contains dates, totals, sport categories and country codes. No activity titles or GPS coordinates are included. Nothing is sent automatically.</p>
+<textarea id="brief" readonly="" aria-label="Summary for AI captions"></textarea><button id="copyBrief">Copy summary</button></details>
+<div class="between intro"><div><h2>Training overview</h2><p id="subtitle"></p></div><a href="#storyLabel">Back to cards ↑</a></div>
+<div class="box" id="kpis"></div>
+<div class="grid">
+<section class="box"><div class="between stack"><h2 id="chartTitle">Monthly volume</h2><div class="tabs" id="tabs"><button class="on" data-m="h">Time</button><button data-m="km">Distance</button><button data-m="up">Ascent</button><button data-m="n">Sessions</button></div></div><div id="plot"></div><div class="caption" id="peak"></div></section>
+<section class="box" id="mix"><h2>Time by sport</h2><div class="ring" id="ring"></div><div class="legend" id="legend"></div></section>
+</div>
+<section class="box"><div class="between stack"><div><h2 id="calTitle">Training calendar</h2><p id="calSub"></p></div><div class="row key">No log<i></i><i style="background:#455839"></i><i style="background:#678f47"></i><i style="background:#97cb59"></i><i style="background:#c0f675"></i> 2h+</div></div><div class="scroller"><div id="map"></div></div></section>
+<section class="box" id="log"><div class="between"><h2>Activity log</h2><button id="reviewBtn">Data sources</button></div><div class="scroller"><table><thead><tr><th>Date</th><th>Activity</th><th>km</th><th>Time</th><th>Ascent</th><th>Avg HR</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div><div class="between"><small id="range"></small><div class="row"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div></div></section>
+<footer>Reloading restores the last saved copy. Use Save updated app to keep new imports. Time uses Huawei session time, Garmin FIT timer time, or CSV moving time where available. Missing fields are excluded. Your records stay in this tab until you save them.</footer>
+</main>
+<div id="tooltip" hidden=""></div>
+<dialog id="dialog"><div class="between"><h2>Activity files</h2><button id="close" aria-label="Close">✕</button></div>
+<p id="message" role="status"></p><p id="error" role="alert"></p>
+<label>Update mode <select id="mode"><option value="add">Add to my history</option><option value="replace">Start a new history</option></select></label>
+<input id="uploads" type="file" multiple="" accept=".csv,.zip,.json,.gpx,.fit" aria-label="Activity files">
+<label>Or choose an activity folder<input id="folder" type="file" multiple="" webkitdirectory=""></label>
+<button id="scan-folder" type="button">Scan folder for new activities</button>
+<section id="scan-review" hidden>
+<h3>Folder scan</h3>
+<p id="scan-summary" role="status"></p>
+<label>From <input type="date" id="scan-from"></label>
+<label>To <input type="date" id="scan-to"></label>
+<p id="scan-count"></p>
+<div id="scan-list" style="max-height:240px;overflow:auto"></div>
+<button id="scan-import" type="button" class="primary" disabled>Import selected new activities</button>
+</section>
+<p>Choose Garmin watch FIT files, a Garmin or Strava activities CSV, Huawei motion path JSON files, or a ZIP of those files. GPX tracks attach to workouts starting within three minutes. Files in nested folders are included.</p>
+<button class="primary" id="apply">Import activities</button>
+<details><summary>File formats and units</summary>
+<p>Use unencrypted ZIPs with standard compression. Select extracted files for large or nested archives. For Strava use activities.csv. FIT support covers standard timed activity sessions and treats separate multisport legs as sessions. Use FIT from the watch and avoid importing the same recording again as a Garmin CSV with a different label.</p>
+<p>CSV defaults to metric. Use English column names. A lone Strava distance column must use kilometres. Select the matching settings below before importing.</p>
+<label>Garmin units <select id="units"><option value="km">km / metres</option><option value="mi">miles / feet</option></select></label>
+<label>Garmin pool distance <select id="pool"><option value="m">metres</option><option value="yd">yards</option><option value="km">km</option><option value="mi">miles</option></select></label><label>Strava clock <select id="zone"><option value="utc">UTC → local</option><option value="local">Already local</option></select></label><small id="clock">Local time zone: Europe/Vienna. Garmin dates are treated as local.</small></details>
+<section id="details"><h2>Current data</h2><p id="stats"></p><p>Garmin takes priority, followed by Huawei and Strava. Cross-source matches use the same sport, starts within 90 seconds, and similar distances and durations where available. Check different labels and travel times. Same-source entries with the same sport and start second are consolidated. Records with a track take priority.</p>
+<details id="pairs"><summary id="matchSummary"></summary><div id="review"></div></details></section>
+</dialog>
+<script id="workouts" type="application/json">__WORKOUTS__</script>
+<script id="health-data" type="application/json">[]</script>
+<script>
+<!-- APP_CODE -->
+</script></body></html>
